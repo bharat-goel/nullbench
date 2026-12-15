@@ -64,7 +64,7 @@ tell a real effect from noise rests on the bracket itself, not only on the cobra
 example — which remains separate evidence: it did detect a large effect
 (`+80.0pp [+37.0pp, +91.6pp]`) with a matched control, but is not a purpose-built positive
 control with a mechanically guaranteed answer. The protocol logic is additionally tested
-end to end against a stub (148 offline tests, no network, no API key); the stub is not a
+end to end against a stub (244 offline tests, no network, no API key); the stub is not a
 model.
 
 **What it costs.** 80 CLI invocations — 40 per fixture, being 2 tasks x 2 arms x 10 reps,
