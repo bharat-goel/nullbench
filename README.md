@@ -130,7 +130,7 @@ Claims here are load-bearing, so they are itemised.
 
 | | Status |
 |---|---|
-| Protocol logic | **148 offline tests**, no network, no API key, stub `claude` binary |
+| Protocol logic | **244 offline tests**, no network, no API key, stub `claude` binary |
 | Worked example (`examples/cobra/`) | **run on Sonnet**, 2026-09-18 — 173 invocations, canaries 13/13, CONFIRMATORY |
 | Live bracket (`npm run verify:live`) | **2/2 passed** on a local `gemma-4-12b-qat` (2026-09-18) and on hosted Sonnet (2026-09-24) |
 
