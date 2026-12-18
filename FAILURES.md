@@ -18,8 +18,8 @@ because that is how they were published, and that is part of what this document 
 interval has been reconstructed or estimated for any of them. nullbench's own runner
 cannot print a per-task delta without its interval; these predate it.
 
-Each entry ends with what nullbench does about it, marked **caught**, **mitigated**, or
-**open**. Four of fourteen are open. A catalog claiming fourteen for fourteen would
+Each entry ends with what nullbench does about it, marked **caught**, **mitigated**,
+**partial** or **open**. Three of fourteen are open. A catalog claiming fourteen for fourteen would
 reproduce the exact failure it documents.
 
 ---
@@ -117,11 +117,26 @@ would also make.
 **What it cost.** Unquantified, and unquantifiable with the current design — that is the
 entry. cobra's suite used Sonnet to grade Sonnet throughout.
 
-**What nullbench does.** **open.** There is no mitigation in v1. Every report that used
-a judge prints the limitation by name, with the two model identifiers in it, and points
-back at this entry. Fixing it means a judge from a different model family, which is a v2
-question with its own cost profile. Until then the disclosure is the whole of the
-response.
+**What nullbench does.** **partial: measured once, no mechanism.** nullbench itself still
+has no mitigation: every report that used a judge prints the limitation by name, with the
+two model identifiers in it, and points back at this entry.
+
+What changed is that the cost is no longer unquantified. On 2026-12-17 a separate project,
+crossjudge, re-graded skill-audit's 380 replies and 74 canaries with two judges from other
+families: `gemma-4-12B-it-QAT` and `Qwen4-35B-A3B`, both run locally, two passes each beside
+Sonnet. Predictions were registered before the first judge call. The test counted how often
+each judge stood alone against the other two, net of what its own pass-to-pass noise
+predicts. Sonnet was not credibly more of an outlier than either outside judge: its excess
+over gemma's was 5.0 replies [−3.0, 13.5], over Qwen4's −1.5 [−10.0, 7.5], out of 260.
+Every skill verdict but one came out the same under all three judges. The exception was
+uap-release-analyzer under Qwen4, where the measured lift landed *above* the claimed 37.5pp
+interval rather than below it.
+
+Why this is partial, not closed: the test was built not to cry wolf. It flagged no-bias
+simulations at most 1% of the time, but it caught a Sonnet blind spot twice the size of the
+other judges' only 31% of the time. It rules out a large family effect on one audit's
+replies, not a small one and not in general. The outside judges are also much smaller than
+Sonnet, so canaries remain the only ground truth.
 
 ### 4. Judge misgrade rate is not zero
 
@@ -407,10 +422,11 @@ not built.
 
 ## What is still open
 
-Four of fourteen are marked **open**: **3** (the judge shares a model family with the
-subject), **9** (unexplained batch variance), **12** (prereg binds the prediction, not
-the grading criterion), and **14** (a refused write measured as the skill's answer). They have disclosure behind them, not mechanism. Entries 5
-and 6 are partial — a heuristic and a v2 promise respectively.
+Three of fourteen are marked **open**: **9** (unexplained batch variance), **12**
+(prereg binds the prediction, not the grading criterion), and **14** (a refused write
+measured as the skill's answer). They have disclosure behind them, not mechanism. Entries
+3, 5 and 6 are partial: one outside measurement, a heuristic and a v2 promise
+respectively.
 
 A reader deciding whether to trust a nullbench report should read those six before the
 other eight. One thing this catalog could not originally tell you — whether the runner
