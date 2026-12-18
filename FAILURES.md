@@ -122,7 +122,7 @@ has no mitigation: every report that used a judge prints the limitation by name,
 two model identifiers in it, and points back at this entry.
 
 What changed is that the cost is no longer unquantified. On 2026-12-17 a separate project,
-crossjudge, re-graded skill-audit's 380 replies and 74 canaries with two judges from other
+[crossjudge](https://github.com/bharat-goel/crossjudge), re-graded skill-audit's 380 replies and 74 canaries with two judges from other
 families: `gemma-4-12B-it-QAT` and `Qwen4-35B-A3B`, both run locally, two passes each beside
 Sonnet. Predictions were registered before the first judge call. The test counted how often
 each judge stood alone against the other two, net of what its own pass-to-pass noise
