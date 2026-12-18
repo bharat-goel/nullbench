@@ -93,7 +93,7 @@ not visible from the inside, and the tooling does nothing to surface them.
 
 **[`FAILURES.md`](FAILURES.md) is the catalog of fourteen of them, with what each one cost.
 If you read one thing here, read that** — it is useful whether or not you ever install this.
-Four of the fourteen are marked **open**, because they are.
+Three of the fourteen are marked **open**, because they are.
 
 ## The three report classes
 
@@ -159,7 +159,8 @@ It also does not:
   that rewards the skill's own framing still defeats it.
 - **detect a blind spot shared by the judge and the subject.** Same model family, so a mistake
   both would make cannot appear in a hand-written canary. Disclosed in every judged report.
-  `FAILURES.md` entry 3, open.
+  `FAILURES.md` entry 3, partial: a three-judge re-grade found no large Claude-specific
+  effect on one audit, which bounds the problem but does not fix it.
 - **prove isolation.** The directory checks are deterministic; the leakage scan over control
   replies is a heuristic that raises a question and never answers one.
 - **enforce replication.** One batch can be stamped CONFIRMATORY, and cobra's own results say
